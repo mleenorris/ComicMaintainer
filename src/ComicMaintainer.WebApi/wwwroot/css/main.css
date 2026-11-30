@@ -6099,6 +6099,17 @@ summary:focus-visible,
     contain-intrinsic-block-size: auto 84px;
 }
 
+/* Except in the overview's rows. They scroll sideways, so most of their cards
+   sit off screen to the right, and a row is as tall as its tallest card. A
+   card skipped there kept the 300px estimate above: on a phone (132px wide
+   cards, 198px tall) every row stood about 100px too tall, with a gap below
+   it, until it was scrolled through and its cards rendered. A row holds at
+   most 20 series (OverviewService.RowCap), so its cards are always rendered. */
+.overview-carousel .series-card {
+    content-visibility: visible;
+    contain-intrinsic-block-size: none;
+}
+
 /* ── Find a series on Suwayomi ─────────────────────────────────────────── */
 .suwayomi-search-modal-content {
     max-width: 720px;

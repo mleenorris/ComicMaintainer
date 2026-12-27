@@ -143,6 +143,7 @@ test('saving sends every group in one request with the edited values', async () 
         // A blank password keeps the stored one (null); blank text fields are sent empty to clear them.
         suwayomi: {
             enabled: true,
+            allowAdultSources: false,
             baseUrl: '',
             username: '',
             password: null,
@@ -213,6 +214,7 @@ test('new secrets are sent, cleared secrets are sent empty', async () => {
     assert.deepEqual(body.emailRateLimit, { maxSendsPerHour: 20, maxSendsPerDay: 200, minSecondsBetweenSends: 30 });
     assert.deepEqual(body.suwayomi, {
         enabled: false,
+        allowAdultSources: false,
         baseUrl: 'http://suwayomi:4567',
         username: 'reader',
         password: 'new-suwayomi-password',
@@ -261,6 +263,7 @@ test('a blank SMTP host and sender name are sent empty, and "clear password" cle
     });
     assert.deepEqual(body.suwayomi, {
         enabled: true,
+        allowAdultSources: false,
         baseUrl: 'http://suwayomi.local:4567',
         username: 'reader',
         password: '',

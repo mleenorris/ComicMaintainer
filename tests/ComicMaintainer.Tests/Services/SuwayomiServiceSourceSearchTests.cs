@@ -33,6 +33,8 @@ public sealed class SuwayomiServiceSourceSearchTests
         string? password = null) => new()
     {
         EnableSuwayomi = enabled,
+        // The tests that are not about the 18+ filter see every source.
+        SuwayomiAllowAdultSources = true,
         SuwayomiBaseUrl = baseUrl,
         SuwayomiUsername = username,
         SuwayomiPassword = password
@@ -130,6 +132,46 @@ public sealed class SuwayomiServiceSourceSearchTests
         var request = Assert.Single(handler.Requests);
         Assert.Equal(BaseUrl + "/api/graphql", request.Uri);
         Assert.Equal("Sources", request.Operation);
+    }
+
+    [Fact]
+    public async Task GetSourcesAsync_HidesAdultSourcesUnlessAllowed()
+    {
+        const string json = """
+            [
+              {"id":"1","name":"Safe","lang":"en","displayName":"Safe (EN)","isNsfw":false},
+              {"id":"2","name":"Adult","lang":"en","displayName":"Adult (EN)","isNsfw":true}
+            ]
+            """;
+
+        var hidden = await CreateService(Server(("Sources", Sources(json))), new AppSettings
+        {
+            EnableSuwayomi = true,
+            SuwayomiBaseUrl = BaseUrl,
+            SuwayomiAllowAdultSources = false
+        }).GetSourcesAsync();
+        var shown = await CreateService(Server(("Sources", Sources(json)))).GetSourcesAsync();
+
+        Assert.Equal(new[] { "1" }, hidden.Select(s => s.Id));
+        Assert.Equal(new[] { "2", "1" }, shown.Select(s => s.Id));
+        Assert.True(shown.Single(s => s.Id == "2").IsNsfw);
+    }
+
+    [Fact]
+    public async Task SearchSourceAsync_RefusesAnAdultSourceUnlessAllowed()
+    {
+        var handler = Server(("Sources", Sources("""[{"id":"2","name":"Adult","lang":"en","displayName":"Adult","isNsfw":true}]""")));
+        var service = CreateService(handler, new AppSettings
+        {
+            EnableSuwayomi = true,
+            SuwayomiBaseUrl = BaseUrl,
+            SuwayomiAllowAdultSources = false
+        });
+
+        var exception = await Assert.ThrowsAsync<SuwayomiException>(() => service.SearchSourceAsync(2, "Solo"));
+
+        Assert.Contains("18+", exception.Message);
+        Assert.Equal("Sources", Assert.Single(handler.Requests).Operation);
     }
 
     [Theory]

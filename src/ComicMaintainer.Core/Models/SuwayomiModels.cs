@@ -136,6 +136,9 @@ public class SuwayomiSource
 
     /// <summary>Name with the language, such as "MangaDex (EN)".</summary>
     public string DisplayName { get; set; } = string.Empty;
+
+    /// <summary>True when Suwayomi flags the source as 18+.</summary>
+    public bool IsNsfw { get; set; }
 }
 
 /// <summary>

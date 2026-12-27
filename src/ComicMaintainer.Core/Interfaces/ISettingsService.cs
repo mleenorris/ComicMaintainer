@@ -172,6 +172,7 @@ public interface ISettingsService
         string? password,
         string? downloadsDirectory = null,
         string? importDirectory = null,
+        bool? allowAdultSources = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>

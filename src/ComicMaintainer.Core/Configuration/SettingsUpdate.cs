@@ -92,7 +92,8 @@ public sealed record SuwayomiUpdate(
     string? Username = null,
     string? Password = null,
     string? DownloadsDirectory = null,
-    string? ImportDirectory = null);
+    string? ImportDirectory = null,
+    bool? AllowAdultSources = null);
 
 /// <summary>The notifications group of a <see cref="SettingsUpdate"/>: one entry per target.</summary>
 public sealed record NotificationsUpdate(

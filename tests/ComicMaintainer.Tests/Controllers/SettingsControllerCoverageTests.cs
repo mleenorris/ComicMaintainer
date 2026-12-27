@@ -1021,7 +1021,7 @@ public class SettingsControllerCoverageTests
             case "suwayomi":
                 _settingsService.Setup(s => s.UpdateSuwayomiSettingsAsync(
                         It.IsAny<bool?>(), It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(),
-                        It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<CancellationToken>()))
+                        It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<bool?>(), It.IsAny<CancellationToken>()))
                     .ThrowsAsync(failure);
                 break;
             case "error-reporting":
@@ -1192,7 +1192,7 @@ public class SettingsControllerCoverageTests
 
         _settingsService.Verify(s => s.UpdateSuwayomiSettingsAsync(
             true, "http://suwayomi.local:4567", "reader", Secret,
-            "/suwayomi/downloads/mangas", "Manga", It.IsAny<CancellationToken>()), Times.Once());
+            "/suwayomi/downloads/mangas", "Manga", null, It.IsAny<CancellationToken>()), Times.Once());
     }
 
     [Fact]
@@ -1201,7 +1201,7 @@ public class SettingsControllerCoverageTests
         await CreateController().UpdateSuwayomiSettings(new SettingsController.SuwayomiSettingsRequest());
 
         _settingsService.Verify(s => s.UpdateSuwayomiSettingsAsync(
-            null, null, null, null, null, null, It.IsAny<CancellationToken>()), Times.Once());
+            null, null, null, null, null, null, null, It.IsAny<CancellationToken>()), Times.Once());
     }
 
     [Fact]

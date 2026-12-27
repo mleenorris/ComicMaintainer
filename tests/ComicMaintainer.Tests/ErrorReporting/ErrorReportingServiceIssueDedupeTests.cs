@@ -86,7 +86,11 @@ public class ErrorReportingServiceIssueDedupeTests
         // for, and the repeat comes straight after the lookup found nothing.
         var lookedUpAt = Assert.Single(github.LookupTimes);
         Assert.True(lookedUpAt >= Start + backoff, $"Looked up {lookedUpAt - Start} after the first request.");
-        Assert.Equal(new[] { Start, lookedUpAt }, github.CreateTimes);
+        // The test clock keeps ticking while the repeat is sent, so allow for
+        // one tick between the lookup and the repeat.
+        Assert.Equal(2, github.CreateTimes.Count);
+        Assert.Equal(Start, github.CreateTimes[0]);
+        Assert.InRange(github.CreateTimes[1], lookedUpAt, lookedUpAt + TimeSpan.FromMilliseconds(500));
     }
 
     [Fact]

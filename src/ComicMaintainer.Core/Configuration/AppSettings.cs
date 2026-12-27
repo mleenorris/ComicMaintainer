@@ -185,6 +185,12 @@ public class AppSettings
     // missing. The finished chapters reach the library through the Suwayomi
     // download import (see SuwayomiDownloadsDirectory).
     public bool EnableSuwayomi { get; set; }
+
+    /// <summary>
+    /// When false (the default) sources Suwayomi flags as 18+ (NSFW) are left
+    /// out of source listings and searches. An admin enables them here.
+    /// </summary>
+    public bool SuwayomiAllowAdultSources { get; set; }
     public string SuwayomiBaseUrl { get; set; } = "http://localhost:4567";
 
     /// <summary>Optional user name when the Suwayomi server requires basic auth.</summary>

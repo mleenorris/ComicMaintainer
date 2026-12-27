@@ -92,6 +92,7 @@ public static class AppSettingsEnvironmentOverrides
         Text("ANILIST_BASE_URL", o => o.AniListBaseUrl, "anilist_base_url"),
 
         Flag("ENABLE_SUWAYOMI", o => o.EnableSuwayomi, "enable_suwayomi"),
+        Flag("SUWAYOMI_ALLOW_ADULT_SOURCES", o => o.SuwayomiAllowAdultSources, "suwayomi_allow_adult_sources"),
         Text("SUWAYOMI_BASE_URL", o => o.SuwayomiBaseUrl, "suwayomi_base_url"),
         Text("SUWAYOMI_USERNAME", o => o.SuwayomiUsername, "suwayomi_username"),
         Text("SUWAYOMI_PASSWORD", o => o.SuwayomiPassword, "suwayomi_password_set"),

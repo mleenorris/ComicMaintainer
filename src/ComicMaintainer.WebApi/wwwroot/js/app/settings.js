@@ -185,6 +185,7 @@ showMessage('Default preferred language updated', 'success');
             anilist_base_url: ['aniListBaseUrl'],
             fill_comicinfo_from_providers: ['fillComicInfoFromProvidersCheckbox'],
             enable_suwayomi: ['enableSuwayomiCheckbox'],
+            suwayomi_allow_adult_sources: ['suwayomiAllowAdultSources'],
             suwayomi_base_url: ['suwayomiBaseUrl'],
             suwayomi_username: ['suwayomiUsername'],
             suwayomi_password_set: ['suwayomiPassword', 'suwayomiClearPasswordCheckbox'],
@@ -397,6 +398,8 @@ showMessage('Default preferred language updated', 'success');
                 const suwayomiPasswordHint = document.getElementById('suwayomiPasswordHint');
                 const suwayomiClearPassword = document.getElementById('suwayomiClearPasswordCheckbox');
                 if (enableSuwayomi) enableSuwayomi.checked = !!settingsData.enable_suwayomi;
+                const suwayomiAllowAdult = document.getElementById('suwayomiAllowAdultSources');
+                if (suwayomiAllowAdult) suwayomiAllowAdult.checked = !!settingsData.suwayomi_allow_adult_sources;
                 if (suwayomiBaseUrl) suwayomiBaseUrl.value = settingsData.suwayomi_base_url || '';
                 if (suwayomiUsername) suwayomiUsername.value = settingsData.suwayomi_username || '';
                 if (suwayomiPassword) suwayomiPassword.value = '';
@@ -1504,6 +1507,7 @@ errorEl.textContent = 'An error occurred. Please try again.';
                 const suwayomiImportDirectoryEl = document.getElementById('suwayomiImportDirectory');
                 settingsUpdate.suwayomi = {
                     enabled: unlessPinned('enable_suwayomi', suwayomiEnabledEl.checked),
+                    allowAdultSources: unlessPinned('suwayomi_allow_adult_sources', document.getElementById('suwayomiAllowAdultSources')?.checked ?? null),
                     baseUrl: unlessPinned('suwayomi_base_url', document.getElementById('suwayomiBaseUrl').value.trim()),
                     username: unlessPinned('suwayomi_username', document.getElementById('suwayomiUsername').value.trim()),
                     // null keeps the stored password; '' clears it.

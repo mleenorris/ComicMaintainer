@@ -106,6 +106,7 @@ public class SettingsController : ControllerBase
             anilist_base_url = _appSettings.CurrentValue.AniListBaseUrl,
             fill_comicinfo_from_providers = _appSettings.CurrentValue.FillComicInfoFromProviders,
             enable_suwayomi = _appSettings.CurrentValue.EnableSuwayomi,
+            suwayomi_allow_adult_sources = _appSettings.CurrentValue.SuwayomiAllowAdultSources,
             suwayomi_base_url = _appSettings.CurrentValue.SuwayomiBaseUrl,
             suwayomi_username = _appSettings.CurrentValue.SuwayomiUsername,
             // As with the SMTP password, the password itself is never returned.
@@ -905,6 +906,7 @@ public class SettingsController : ControllerBase
                 request.Password,
                 downloadsDirectory: request.DownloadsDirectory,
                 importDirectory: request.ImportDirectory,
+                allowAdultSources: request.AllowAdultSources,
                 cancellationToken: cancellationToken),
             "Suwayomi settings updated successfully");
     }
@@ -934,6 +936,9 @@ public class SettingsController : ControllerBase
         /// value; empty string clears it (the watched directory itself).
         /// </summary>
         public string? ImportDirectory { get; set; }
+
+        /// <summary>Allow 18+ (NSFW) Suwayomi sources in searches. Null keeps the stored value.</summary>
+        public bool? AllowAdultSources { get; set; }
     }
 
     /// <summary>

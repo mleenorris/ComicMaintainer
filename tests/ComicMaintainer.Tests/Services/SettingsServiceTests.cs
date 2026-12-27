@@ -420,6 +420,16 @@ public class SettingsServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task UpdateSuwayomiSettingsAsync_PersistsTheAdultSourcesFlag()
+    {
+        await _service.UpdateSuwayomiSettingsAsync(null, null, null, null, allowAdultSources: true);
+
+        var settings = ReadAppSettingsSection(Path.Join(_testConfigDir, "user-settings.json"));
+
+        Assert.True(settings["SuwayomiAllowAdultSources"].GetBoolean());
+    }
+
+    [Fact]
     public async Task UpdateSuwayomiSettingsAsync_NeverLogsThePassword()
     {
         await _service.UpdateSuwayomiSettingsAsync(true, "http://suwayomi.example:4567", "reader", "a-password-value");

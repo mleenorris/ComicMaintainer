@@ -14,6 +14,9 @@ for it.
 
 ### Added
 
+- **18+ Suwayomi sources are off by default.** Sources Suwayomi flags as 18+ are hidden from Suwayomi
+  searches and refused when searched directly, until an admin ticks Allow 18+ sources in the Suwayomi
+  settings (or sets `SUWAYOMI_ALLOW_ADULT_SOURCES`).
 - **Re-check duplicates.** A duplicate flag used to stay after its cause was gone. Re-check All (in
   Review Duplicates) and Re-check Duplicates (in a series' Actions menu) work out each duplicate's
   processed name now: a file whose name is free again loses its flag and is processed, and a file whose

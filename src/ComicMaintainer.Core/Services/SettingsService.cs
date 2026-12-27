@@ -274,6 +274,7 @@ public class SettingsService : ISettingsService
         string? password,
         string? downloadsDirectory = null,
         string? importDirectory = null,
+        bool? allowAdultSources = null,
         CancellationToken cancellationToken = default)
     {
         var values = NewValues();
@@ -285,7 +286,8 @@ public class SettingsService : ISettingsService
                 username ?? LeftOut(nameof(AppSettings.SuwayomiUsername), string.Empty),
                 password,
                 downloadsDirectory,
-                importDirectory),
+                importDirectory,
+                allowAdultSources),
             _appSettings.CurrentValue);
         await SaveValuesAsync(values, cancellationToken);
     }
@@ -823,6 +825,7 @@ public class SettingsService : ISettingsService
         }
 
         StageIfSet(values, "EnableSuwayomi", suwayomi.Enabled);
+        StageIfSet(values, "SuwayomiAllowAdultSources", suwayomi.AllowAdultSources);
         if (suwayomi.BaseUrl is not null)
         {
             values["SuwayomiBaseUrl"] = normalizedUrl;

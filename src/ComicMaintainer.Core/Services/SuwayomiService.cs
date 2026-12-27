@@ -911,10 +911,18 @@ public class SuwayomiService : ISuwayomiService
 
     public async Task<IReadOnlyList<SuwayomiSource>> GetSourcesAsync(CancellationToken cancellationToken = default)
     {
+        var sources = await FetchSourcesAsync(cancellationToken);
+        return _settings.CurrentValue.SuwayomiAllowAdultSources
+            ? sources
+            : sources.Where(source => !source.IsNsfw).ToList();
+    }
+
+    private async Task<IReadOnlyList<SuwayomiSource>> FetchSourcesAsync(CancellationToken cancellationToken)
+    {
         const string queryText = """
             query Sources {
               sources {
-                nodes { id name lang displayName }
+                nodes { id name lang displayName isNsfw }
               }
             }
             """;
@@ -948,6 +956,7 @@ public class SuwayomiService : ISuwayomiService
                 Id = id,
                 Name = string.IsNullOrWhiteSpace(name) ? id : name,
                 Lang = GetStringOrNull(node, "lang") ?? string.Empty,
+                IsNsfw = GetBooleanOrNull(node, "isNsfw") ?? false,
                 DisplayName = !string.IsNullOrWhiteSpace(displayName)
                     ? displayName
                     : string.IsNullOrWhiteSpace(name) ? id : name
@@ -976,6 +985,16 @@ public class SuwayomiService : ISuwayomiService
         if (string.IsNullOrEmpty(term))
         {
             throw new SuwayomiException("A search term is required.");
+        }
+
+        if (!_settings.CurrentValue.SuwayomiAllowAdultSources)
+        {
+            var idText = sourceId.ToString(CultureInfo.InvariantCulture);
+            var known = await FetchSourcesAsync(cancellationToken);
+            if (known.Any(source => source.IsNsfw && source.Id == idText))
+            {
+                throw new SuwayomiException("18+ sources are disabled. An administrator can enable them in the Suwayomi settings.");
+            }
         }
 
         // Source ids are 64-bit, which Suwayomi's LongString scalar carries as

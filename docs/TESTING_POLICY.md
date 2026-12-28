@@ -29,7 +29,7 @@ workflows.
 | JavaScript coverage | `test-dotnet.yml` | Below 99% lines, 97% branches or 99% functions (`package.json`) |
 | Warnings | `test-dotnet.yml` | The projects in `src/` build with a compiler warning (`-p:StrictWarnings=true`). NuGet audit warnings are left to the security scan |
 | Windows | `test-dotnet.yml` | Any test fails on Windows |
-| macOS | `test-dotnet.yml` | A delete-job test fails on macOS |
+| macOS | `test-macos.yml` | A delete-job test fails on macOS |
 | Integration tests | `test-dotnet.yml` | A test with `Category=Integration` fails |
 | Container | `integration-tests-e2e.yml` | The image does not start and process a comic, or has a fixable critical or high vulnerability |
 

@@ -9,6 +9,7 @@ How the repository is tested and released. The workflows are in `.github/workflo
 | Release | `version-bump.yml` | Every push to `dotnet` |
 | .NET Tests | `test-dotnet.yml` | Pull requests into `dotnet`, by hand, and called by Release |
 | Integration Tests (E2E Container) | `integration-tests-e2e.yml` | Pull requests into `dotnet`, by hand, and called by Release |
+| macOS File Operation Tests | `test-macos.yml` | Pull requests into `dotnet`, and by hand |
 | Build and Push .NET Docker Image | `docker-publish-dotnet.yml` | Called by Release, and by hand |
 | Build Windows Release | `build-windows-release.yml` | Called by Release, and by hand |
 | Build Android APK | `build-android-apk.yml` | Called by Release, and by hand |
@@ -25,8 +26,10 @@ How the repository is tested and released. The workflows are in `.github/workflo
 A pull request into `dotnet` runs these. See [TESTING_POLICY.md](TESTING_POLICY.md) for what each one requires.
 
 - **.NET Tests**: `unit-tests` runs the JavaScript tests and the .NET unit tests on Linux with the coverage gates, and
-  builds `src/` with warnings as errors. `windows-tests` runs the whole suite on Windows, `file-operation-tests` runs
-  the delete-job tests on macOS, and `integration-tests` runs `Category=Integration`.
+  builds `src/` with warnings as errors. `windows-tests` runs the whole suite on Windows, and `integration-tests` runs
+  `Category=Integration`.
+- **macOS File Operation Tests**: runs the delete-job tests on macOS. It is a separate workflow so that Release does not
+  wait for it, because a hosted macOS runner can stay queued for hours.
 - **Integration Tests (E2E Container)**: builds the `linux/amd64` image, runs `scripts/container-smoke-test.sh`, and scans
   the image with Trivy. A fixable critical or high vulnerability fails the check.
 - **PR Test Check**: fails when server or web UI code changed without a change under `tests/`.
@@ -36,7 +39,8 @@ A pull request into `dotnet` runs these. See [TESTING_POLICY.md](TESTING_POLICY.
 
 A push to `dotnet` starts one Release run. Only a commit that passed its tests is released.
 
-1. `tests` and `container-tests` run `test-dotnet.yml` and `integration-tests-e2e.yml` for the pushed commit.
+1. `tests` and `container-tests` run `test-dotnet.yml` and `integration-tests-e2e.yml` for the pushed commit. The
+   macOS tests are not part of a release.
 2. `bump-version` checks the commit is still the newest on `dotnet`. It raises the patch number of `<Version>`,
    `<AssemblyVersion>` and `<FileVersion>` in `ComicMaintainer.WebApi.csproj`, and pushes the bump commit and the
    `vX.Y.Z` tag together. It then creates a GitHub release with generated notes.

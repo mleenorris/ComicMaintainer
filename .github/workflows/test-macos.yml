@@ -1,0 +1,44 @@
+name: macOS File Operation Tests
+
+# Deleting files pins the checked directory with platform-specific handles, so the delete-job
+# tests also run on macOS, where their own cases apply. They are kept out of test-dotnet.yml so
+# that Release, which calls that workflow, does not wait for them: a hosted macOS runner can stay
+# queued for hours, and timeout-minutes does not count time in the queue. Pull requests still run
+# them as their own check.
+on:
+  pull_request:
+    branches: [ dotnet ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces a run that is still waiting for a runner.
+concurrency:
+  group: macos-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  file-operation-tests:
+    name: File Operation Tests (macos-latest)
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '11.0.x'
+
+    - name: Build tests (excluding MAUI)
+      run: dotnet build tests/ComicMaintainer.Tests/ComicMaintainer.Tests.csproj --configuration Release
+
+    - name: Run delete-job tests
+      run: >
+        dotnet test tests/ComicMaintainer.Tests/ComicMaintainer.Tests.csproj
+        --no-build --configuration Release --verbosity normal
+        --filter "FullyQualifiedName~ComicProcessorServiceJobCoverageTests.DeleteFilesAsync"
+        --blame-hang-timeout 5m
+        --blame-hang-dump-type none

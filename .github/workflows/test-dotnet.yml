@@ -129,7 +129,7 @@ jobs:
 
     # A pull request from a fork gets a read-only token, so the comment is best effort.
     - name: Add Coverage PR Comment
-      uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3
+      uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v3
       if: always() && github.event_name == 'pull_request'
       continue-on-error: true
       with:
@@ -138,7 +138,7 @@ jobs:
 
     # A run started by the release workflow for a push to dotnet has the push as its event.
     - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       if: github.event_name == 'push'
       with:
         # `files` adds to the reports Codecov discovers; keep discovery to
@@ -152,7 +152,7 @@ jobs:
         CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
     - name: Upload JavaScript coverage to Codecov
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       if: github.event_name == 'push'
       with:
         files: ./coverage/lcov.info
@@ -286,7 +286,7 @@ jobs:
         if-no-files-found: warn
 
     - name: Upload integration coverage to Codecov
-      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       if: github.event_name == 'push'
       with:
         files: ./TestResults/**/coverage.cobertura.xml
